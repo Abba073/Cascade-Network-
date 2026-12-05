@@ -3,17 +3,14 @@ name: CI - frontend
 on:
   push:
     branches: [main]
-    paths: ['frontend/**']
+    paths: ['frontend/**', 'sdk/**']
   pull_request:
     branches: [main]
-    paths: ['frontend/**']
+    paths: ['frontend/**', 'sdk/**']
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
     strategy:
       matrix:
         node-version: [18, 20]
@@ -21,29 +18,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build SDK (portal dependency)
-        run: |
-          npm ci
-          npm run build
-        working-directory: sdk
-
       - name: Setup Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'npm'
 
-      - name: Install dependencies
+      - name: Install SDK dependencies
+        working-directory: sdk
+        run: npm ci
+
+      - name: Build SDK (required by portal)
+        working-directory: sdk
+        run: npm run build
+
+      - name: Install portal dependencies
+        working-directory: frontend
         run: npm ci
 
       - name: Type check
-        run: npm run typecheck --if-present
+        working-directory: frontend
+        run: npm run typecheck
 
       - name: Lint
-        run: npm run lint --if-present
+        working-directory: frontend
+        run: npm run lint
 
       - name: Build
+        working-directory: frontend
         run: npm run build
 
       - name: Run tests
-        run: npm test --if-present
+        working-directory: frontend
+        run: npm test

@@ -17,12 +17,12 @@
     "dist-esm"
   ],
   "scripts": {
-    "build": "tsc && tsc -p tsconfig.esm.json",
-    "test": "jest",
-    "lint": "eslint src test --ext ts",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\"",
-    "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist node_modules/.cache"
+    "build": "npx tsc && npx tsc -p tsconfig.esm.json",
+    "test": "npx jest",
+    "lint": "npx eslint src test --ext ts",
+    "format": "npx prettier --write \"src/**/*.{ts,tsx,css,json}\"",
+    "typecheck": "npx tsc --noEmit",
+    "clean": "rm -rf dist dist-esm node_modules/.cache"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^12.0.0",

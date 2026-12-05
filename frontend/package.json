@@ -3,12 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
-    "lint": "eslint src --ext ts,tsx --max-warnings 0",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\"",
-    "typecheck": "tsc --noEmit",
+    "dev": "npx vite",
+    "build": "npx tsc && npx vite build",
+    "preview": "npx vite preview",
+    "lint": "npx eslint src --ext ts,tsx --max-warnings 0",
+    "format": "npx prettier --write \"src/**/*.{ts,tsx,css,json}\"",
+    "typecheck": "npx tsc --noEmit",
     "test": "echo \"No tests configured yet\" && exit 0",
     "clean": "rm -rf dist node_modules/.cache"
   },
