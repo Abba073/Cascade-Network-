@@ -1,0 +1,27 @@
+# Node
+node_modules/
+dist/
+dist-esm/
+build/
+.docusaurus/
+
+# Rust / Cargo
+target/
+
+# Env
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Vite
+*.local
